@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_ENV=development
+      - LOG_LEVEL=INFO
+    volumes:
+      - ./adaroute_rag:/app/adaroute_rag
+      - ./data:/app/data
+      - ./logs:/app/logs
+    restart: unless-stopped
+
+
+
