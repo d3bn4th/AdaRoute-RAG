@@ -2,12 +2,12 @@
 import sys
 from contextvars import ContextVar
 from pathlib import Path
-from typing import Any
+from typing import Any, Optional
 
 from loguru import logger
 
 # Context variable for request/query ID
-request_id_var: ContextVar[str | None] = ContextVar("request_id", default=None)
+request_id_var: ContextVar[Optional[str]] = ContextVar("request_id", default=None)
 
 
 def configure_logging(log_level: str = "INFO") -> None:
@@ -54,7 +54,7 @@ def get_logger(component: str) -> Any:
     return logger.bind(component=component)
 
 
-def set_request_id(query_id: str | None) -> None:
+def set_request_id(query_id: Optional[str]) -> None:
     """Set the current request/query ID in context."""
     request_id_var.set(query_id)
     if query_id:
@@ -63,7 +63,7 @@ def set_request_id(query_id: str | None) -> None:
         logger.configure(extra={"query_id": "N/A"})
 
 
-def get_request_id() -> str | None:
+def get_request_id() -> Optional[str]:
     """Get the current request/query ID from context."""
     return request_id_var.get()
 

@@ -1,6 +1,6 @@
 """Router service that coordinates classifier and retrievers."""
 import time
-from typing import Any
+from typing import Any, Dict
 
 from adaroute_rag.src.classifier.classifier_service import ComplexityClassifierService
 from adaroute_rag.src.classifier.models import ComplexityPrediction
@@ -36,7 +36,7 @@ class RouterService:
         query_id: str,
         query_text: str,
         prediction: ComplexityPrediction,
-    ) -> dict[str, Any]:
+    ) -> Dict[str, Any]:
         """
         Route query based on complexity and retrieve documents.
 

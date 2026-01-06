@@ -2,7 +2,7 @@
 import json
 import time
 from pathlib import Path
-from typing import List
+from typing import List, Union
 
 from rank_bm25 import BM25Okapi
 
@@ -83,7 +83,7 @@ class SparseRetriever:
             return []
 
     @classmethod
-    def from_json_file(cls, file_path: str | Path) -> "SparseRetriever":
+    def from_json_file(cls, file_path: Union[str, Path]) -> "SparseRetriever":
         """
         Create a SparseRetriever from a JSON file containing documents.
 

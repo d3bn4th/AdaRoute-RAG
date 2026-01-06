@@ -2,7 +2,7 @@
 import time
 from collections import defaultdict
 from dataclasses import dataclass, field
-from typing import Any
+from typing import Any, Dict
 
 from threading import Lock
 
@@ -27,7 +27,7 @@ class MetricsCollector:
     """Thread-safe in-memory metrics collector."""
 
     def __init__(self):
-        self._metrics: dict[str, ComponentMetrics] = defaultdict(ComponentMetrics)
+        self._metrics: Dict[str, ComponentMetrics] = defaultdict(ComponentMetrics)
         self._lock = Lock()
 
     def record(self, component: str, latency_ms: float, error: bool = False) -> None:
@@ -39,7 +39,7 @@ class MetricsCollector:
             if error:
                 metrics.errors += 1
 
-    def get_metrics(self) -> dict[str, Any]:
+    def get_metrics(self) -> Dict[str, Any]:
         """Get all metrics as a dictionary."""
         with self._lock:
             return {
